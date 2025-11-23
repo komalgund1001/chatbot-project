@@ -1,0 +1,55 @@
+import datetime
+
+print("🤖 Advanced Python Chatbot Started!")
+print("Type 'bye' to exit.\n")
+
+user_name = None  # chatbot memory
+
+while True:
+    msg = input("You: ").lower()
+
+    # Exit
+    if "bye" in msg:
+        print("Bot: Bye! Take care 😊")
+        break
+
+    # Ask name
+    elif "my name is" in msg:
+        user_name = msg.replace("my name is", "").strip()
+        print(f"Bot: Nice to meet you, {user_name}! ❤")
+
+    # If chatbot knows the name
+    elif ("who am i" in msg or "my name" in msg) and user_name:
+        print(f"Bot: You are {user_name} 😊")
+
+    # Greetings
+    elif "hi" in msg or "hello" in msg:
+        print("Bot: Hello! How are you today? 😊")
+
+    # Mood detection
+    elif "sad" in msg:
+        print("Bot: I'm sorry you're feeling sad. I'm here for you ❤")
+    elif "happy" in msg:
+        print("Bot: Wow! Glad to hear that 😄")
+
+    # Time
+    elif "time" in msg:
+        now = datetime.datetime.now().strftime("%I:%M %p")
+        print("Bot: Current time is", now)
+
+    # Date
+    elif "date" in msg:
+        today = datetime.datetime.now().strftime("%d-%m-%Y")
+        print("Bot: Today's date is", today)
+
+    # Asking about bot
+    elif "your name" in msg:
+        print("Bot: I am an Advanced Python Chatbot 🤖")
+
+    # General conversation
+    elif "how are you" in msg:
+        print("Bot: I’m doing great! Thanks for asking 😊")
+
+    # Unknown
+    else:
+        print("Bot: Sorry, I didn't get that. But I'm learning! 🤗")
